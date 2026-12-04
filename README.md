@@ -7,17 +7,6 @@ Projede **SQL-First (Veritabanı Odaklı)** bir mimari izlenmiştir:
 * **Power Query (M):** Grafik kırılımları için iç/dış hat uçuş sütunlarına Unpivot dönüşümü uygulandı.
 * **Power BI (DAX):** Uçak tipi koltuk kapasitesi, tahmini doluluk oranı ve rakip hub farkı gibi dinamik ölçümler modellendi.
 
----
-
-## 📁 Veri Seti ve Dönem Bilgisi
-
-* **Veri Seti Kaynakları:**
-  * **DHMI (Devlet Hava Meydanları İşletmesi):** Türkiye havalimanları iç/dış hat ATM ve yolcu istatistikleri (`DHMI_10M_Jan_Oct_Traffic`)
-  * **EUROCONTROL:** Avrupa'nın önde gelen 6 hub havalimanı (`LTFM`, `EHAM`, `EGLL`, `LFPG`, `EDDF`, `LEMD`) günlük/aylık uçuş trafiği (`Eurocontrol_Traffic`)
-  * **OpenFlights:** Küresel rota, havayolu, havalimanı ve uçak ekipmanı referans verileri (`routes`, `airports`, `airlines`, `planes`)
-* **Veri Seti Dönemi ve Kapsam Notu:**
-  * **DHMI ve EUROCONTROL** verileri **Ocak–Ekim 2025 ve Ocak–Ekim 2026** dönemlerinin birebir (apples-to-apples) karşılaştırmasını kapsamaktadır.
-  * **OpenFlights** veri seti güncel (2025–2026) canlı uçuş tarifelerini değil, statik ağ referans verilerini temsil etmekte olup rota çeşitliliği, taşıyıcı dağılımı ve uçak tipi koltuk kapasitesi modellemesi amacıyla kullanılmıştır.
 
 ---
 
@@ -49,6 +38,16 @@ Projede **SQL-First (Veritabanı Odaklı)** bir mimari izlenmiştir:
 * **Avrupa Liderliği:** İstanbul Havalimanı'nda 2026 Ocak–Ekim (10 aylık) günlük ortalama uçuş sayısı **1.501** olup, incelenen 6 büyük Avrupa hub'ı arasında **1.** sırada yer almaktadır.
 * **Rekabet Farkı:** En yakın Avrupalı rakibine karşı **+%13,0** günlük trafik üstünlüğü korumaktadır.
 
+---
+## 📁 Veri Seti ve Dönem Bilgisi
+
+* **Veri Seti Kaynakları:**
+  * **DHMI (Devlet Hava Meydanları İşletmesi):** Türkiye havalimanları iç/dış hat ATM ve yolcu istatistikleri (`DHMI_10M_Jan_Oct_Traffic`)
+  * **EUROCONTROL:** Avrupa'nın önde gelen 6 hub havalimanı (`LTFM`, `EHAM`, `EGLL`, `LFPG`, `EDDF`, `LEMD`) günlük/aylık uçuş trafiği (`Eurocontrol_Traffic`)
+  * **OpenFlights:** Küresel rota, havayolu, havalimanı ve uçak ekipmanı referans verileri (`routes`, `airports`, `airlines`, `planes`)
+* **Veri Seti Dönemi ve Kapsam Notu:**
+  * **DHMI ve EUROCONTROL** verileri **Ocak–Ekim 2025 ve Ocak–Ekim 2026** dönemlerinin birebir (apples-to-apples) karşılaştırmasını kapsamaktadır.
+  * **OpenFlights** veri seti güncel (2025–2026) canlı uçuş tarifelerini değil, statik ağ referans verilerini temsil etmekte olup rota çeşitliliği, taşıyıcı dağılımı ve uçak tipi koltuk kapasitesi modellemesi amacıyla kullanılmıştır.
 ---
 
 ## 🗂️ Depo Yapısı (Repository Structure)
