@@ -1,0 +1,178 @@
+/* ============================================================================
+   PROJECT: IGA Istanbul Airport (IST) - Aviation & Competitor Analytics
+   PAGE:    Page 2 - Route & Fleet Capacity Analysis
+   SOURCE:  OpenFlights Routes  (vwRouteCapacitySummary)
+   ============================================================================ */
+
+-- 1. Estimated Average Seat Capacity per Flight at IST
+-- Parses primary and secondary aircraft equipment codes (Wide-body: 310, Large Narrow-body: 205, Standard Narrow-body: 180, Regional: 140)
+Avg Seat Capacity (IST) = 
+AVERAGEX(
+    vwRouteCapacitySummary,
+    VAR RawEq = TRIM(vwRouteCapacitySummary[AircraftEquipmentCode])
+    VAR First3 = LEFT(RawEq, 3)
+    VAR Second3 = IF(LEN(RawEq) >= 7, MID(RawEq, 5, 3), BLANK())
+    VAR Cap1 =
+        SWITCH(
+            TRUE(),
+            First3 IN {"77W", "773", "772", "359", "35K", "333", "332", "789", "788"}, 310,
+            First3 IN {"321", "32Q", "739", "73J", "752"}, 205,
+            First3 IN {"320", "32N", "738", "73H"}, 180,
+            First3 IN {"319", "737", "E95", "E90", "223"}, 140,
+            185
+        )
+    VAR Cap2 =
+        SWITCH(
+            TRUE(),
+            ISBLANK(Second3), BLANK(),
+            Second3 IN {"77W", "773", "772", "359", "35K", "333", "332", "789", "788"}, 310,
+            Second3 IN {"321", "32Q", "739", "73J", "752"}, 205,
+            Second3 IN {"320", "32N", "738", "73H"}, 180,
+            Second3 IN {"319", "737", "E95", "E90", "223"}, 140,
+            185
+        )
+    RETURN
+    IF(ISBLANK(Cap2), Cap1, (Cap1 + Cap2) / 2)
+)
+
+
+/* ============================================================================
+   PAGE:    Page 3 - Passenger Efficiency & Load Factor (Jan–Oct 2026)
+   SOURCE:  DHMI  (vwPassengerEfficiencySummary)
+   ============================================================================ */
+
+-- 1. Average Passengers per Air Traffic Movement (2025 Jan–Oct Baseline)
+Pax per ATM 2025 = 
+DIVIDE(
+    SUM(vwPassengerEfficiencySummary[TotalPassengers2025]), 
+    SUM(vwATMReportSummary[TotalFlights2025]), 
+    0
+)
+
+-- 2. Average Passengers per Air Traffic Movement (2026 Jan–Oct Current)
+Pax per ATM 2026 = 
+DIVIDE(
+    SUM(vwPassengerEfficiencySummary[TotalPassengers2026]), 
+    SUM(vwATMReportSummary[TotalFlights2026]), 
+    0
+)
+
+-- 3. Passengers per ATM Year-over-Year (YoY) Growth %
+Pax per ATM YoY % = 
+DIVIDE(
+    [Pax per ATM 2026] - [Pax per ATM 2025], 
+    [Pax per ATM 2025], 
+    0
+)
+
+-- 4. Estimated Passenger Load Factor (2025 Baseline vs. IST Avg Seat Capacity)
+Estimated Load Factor 2025 = 
+DIVIDE(
+    [Pax per ATM 2025], 
+    [Avg Seat Capacity (IST)], 
+    0
+)
+
+-- 5. Estimated Passenger Load Factor (2026 Current vs. IST Avg Seat Capacity)
+Estimated Load Factor 2026 = 
+DIVIDE(
+    [Pax per ATM 2026], 
+    [Avg Seat Capacity (IST)], 
+    0
+)
+
+-- 6. Estimated Load Factor YoY Change in Percentage Points (pp)
+Estimated Load Factor YoY (pp) = 
+VAR Diff = ([Estimated Load Factor 2026] - [Estimated Load Factor 2025]) * 100
+RETURN
+IF(Diff >= 0, "+" & FORMAT(Diff, "0.0") & " pp YoY", FORMAT(Diff, "0.0") & " pp YoY")
+
+
+
+/* ============================================================================
+   PAGE:    Page 4 - European Hub Competitor Benchmarking (Jan–Oct 2026)
+   SOURCE:  EUROCONTROL Official Statistics (vwCompetitorBenchmarkSummary)
+   ============================================================================ */
+-- 1. IST 2026 Daily Average Flights (Jan–Oct Normalized Window)
+IST Daily Avg Flights 2026 = 
+CALCULATE(
+    AVERAGE(vwCompetitorBenchmarkSummary[TotalFlights]),
+    vwCompetitorBenchmarkSummary[AirportName] = "Istanbul",
+    vwCompetitorBenchmarkSummary[FlightYear] = 2026,
+    vwCompetitorBenchmarkSummary[MonthNumber] <= 10
+)
+
+-- 2. IST 2025 Daily Average Flights (Jan–Oct Apples-to-Apples Baseline)
+IST Daily Avg Flights 2025 = 
+CALCULATE(
+    AVERAGE(vwCompetitorBenchmarkSummary[TotalFlights]),
+    vwCompetitorBenchmarkSummary[AirportName] = "Istanbul",
+    vwCompetitorBenchmarkSummary[FlightYear] = 2025,
+    vwCompetitorBenchmarkSummary[MonthNumber] <= 10
+)
+
+-- 3. IST Year-over-Year (YoY) Growth % (Jan–Oct 2026 vs. Jan–Oct 2025)
+IST Daily Flights YoY % = 
+VAR YoY = 
+    DIVIDE(
+        [IST Daily Avg Flights 2026] - [IST Daily Avg Flights 2025],
+        [IST Daily Avg Flights 2025]
+    )
+RETURN
+FORMAT(YoY, "+0.00%;-0.00%;0.00%")
+
+-- 4. European Hub Ranking (#1 / 6 Major European Hubs)
+IST Hub Rank 2026 = 
+VAR TotalHubs = 
+    CALCULATE(
+        DISTINCTCOUNT(vwCompetitorBenchmarkSummary[AirportName]),
+        ALL(vwCompetitorBenchmarkSummary)
+    )
+VAR ISTRank = 
+    CALCULATE(
+        RANKX(
+            ALL(vwCompetitorBenchmarkSummary[AirportName]),
+            CALCULATE(
+                AVERAGE(vwCompetitorBenchmarkSummary[TotalFlights]),
+                vwCompetitorBenchmarkSummary[FlightYear] = 2026,
+                vwCompetitorBenchmarkSummary[MonthNumber] <= 10
+            ),
+            ,
+            DESC,
+            DENSE
+        ),
+        vwCompetitorBenchmarkSummary[AirportName] = "Istanbul"
+    )
+RETURN
+"#" & ISTRank & " / " & TotalHubs
+
+-- 5. Traffic Lead vs. Runner-Up (Percentage Advantage Over #2 Hub)
+Lead Over Closest Rival 2026 = 
+VAR ISTVal = [IST Daily Avg Flights 2026]
+VAR ClosestRivalVal = 
+    MAXX(
+        FILTER(
+            ALL(vwCompetitorBenchmarkSummary[AirportName]),
+            vwCompetitorBenchmarkSummary[AirportName] <> "Istanbul"
+        ),
+        CALCULATE(
+            AVERAGE(vwCompetitorBenchmarkSummary[TotalFlights]),
+            vwCompetitorBenchmarkSummary[FlightYear] = 2026,
+            vwCompetitorBenchmarkSummary[MonthNumber] <= 10
+        )
+    )
+VAR DiffPct = DIVIDE(ISTVal - ClosestRivalVal, ClosestRivalVal)
+RETURN
+FORMAT(DiffPct, "+0.0%;-0.0%;0.0%")
+
+-- 6. Hub Daily Average Flights 2026 (Used in Ranking Bar Chart & Monthly Trend Line)
+Hub Daily Avg Flights 2026 = 
+CALCULATE(
+    AVERAGE(vwCompetitorBenchmarkSummary[TotalFlights]),
+    vwCompetitorBenchmarkSummary[FlightYear] = 2026,
+    vwCompetitorBenchmarkSummary[MonthNumber] <= 10
+)
+
+
+
+--Toplamda 13 dax kodu mevcut
