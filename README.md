@@ -5,12 +5,6 @@
 > 
 Bu proje, **İGA İstanbul Havalimanı'nın (IST)** uçuş trafiğini **(ATM)**, direkt rota ve filo koltuk kapasitesini, yolcu doluluk oranını **(Load Factor)** ve Avrupa hub rakip kıyaslamasını **(Competitor Benchmarking)** uçtan uca analiz etmek amacıyla geliştirilmiş bir **SQL Server & Power BI** iş zekâsı çalışmasıdır.
 
-Projede **SQL-First (Veritabanı Odaklı)** bir mimari izlenmiştir:
-* **SQL Server (`IST_Aviation_Analytics`):** Veri temizliği, havalimanı sıralamaları, pazar payı hesaplamaları ve çift yönlü rota eşleştirmeleri `VIEW` katmanında hazırlandı.
-* **Power Query (M):** Grafik kırılımları için iç/dış hat uçuş sütunlarına Unpivot dönüşümü uygulandı.
-* **Power BI (DAX):** Uçak tipi koltuk kapasitesi, tahmini doluluk oranı ve rakip hub farkı gibi dinamik ölçümler modellendi.
-
-
 ---
 
 ## 📊 Dashboard Sayfaları ve Temel Bulgular
@@ -51,6 +45,12 @@ Projede **SQL-First (Veritabanı Odaklı)** bir mimari izlenmiştir:
 * **Veri Seti Dönemi ve Kapsam Notu:**
   * **DHMI ve EUROCONTROL** verileri **Ocak–Ekim 2025 ve Ocak–Ekim 2026** dönemlerinin birebir (apples-to-apples) karşılaştırmasını kapsamaktadır.
   * **OpenFlights** veri seti güncel (2025–2026) canlı uçuş tarifelerini değil, statik ağ referans verilerini temsil etmekte olup rota çeşitliliği, taşıyıcı dağılımı ve uçak tipi koltuk kapasitesi modellemesi amacıyla kullanılmıştır.
+  * 
+ **Mimari:**
+ * **SQL-First (Veritabanı Odaklı)** bir mimari izlenmiştir:
+ * **SQL Server (`IST_Aviation_Analytics`):** Veri temizliği, havalimanı sıralamaları, pazar payı hesaplamaları ve çift yönlü rota eşleştirmeleri `VIEW` katmanında hazırlandı.
+* **Power Query (M):** Grafik kırılımları için iç/dış hat uçuş sütunlarına Unpivot dönüşümü uygulandı.
+* **Power BI (DAX):** Uçak tipi koltuk kapasitesi, tahmini doluluk oranı ve rakip hub farkı gibi dinamik ölçümler modellendi.
 ---
 
 ## 🗂️ Depo Yapısı (Repository Structure)
