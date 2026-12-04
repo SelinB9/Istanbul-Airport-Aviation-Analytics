@@ -1,5 +1,8 @@
 # 🛫 İstanbul Havalimanı(IST) — ATM, Havacılık ve Rakip Hub Veri Analitiği
-
+> [!IMPORTANT]
+[![Dashboard Görsellerini Gör](https://img.shields.io/badge/📊_Dashboard_Görselleri-Aşağıda-D32F2F?style=for-the-badge)](#-dashboard-sayfaları-ve-temel-bulgular)
+[![Power BI Dosyasını İncele](https://img.shields.io/badge/📂_Power_BI_(.pbix)-İncele-F2C811?style=for-the-badge)](powerbi/Ist_Aviation_Analysis.pbix)
+> 
 Bu proje, **İGA İstanbul Havalimanı'nın (IST)** uçuş trafiğini **(ATM)**, direkt rota ve filo koltuk kapasitesini, yolcu doluluk oranını **(Load Factor)** ve Avrupa hub rakip kıyaslamasını **(Competitor Benchmarking)** uçtan uca analiz etmek amacıyla geliştirilmiş bir **SQL Server & Power BI** iş zekâsı çalışmasıdır.
 
 Projede **SQL-First (Veritabanı Odaklı)** bir mimari izlenmiştir:
